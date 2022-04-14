@@ -101,7 +101,72 @@ yourbankAccount balance = 50000
 ```
 
 Two important features that comes with classes are the keywords `__init__` and `self`. For now, we will just say that `__init__` is used
-to initialize variables for the unique bank account class and `self` refers to that unique bank account class. All classes should have this type 
-of function or method def `__init__(self, variable_names)`.
+to initialize variables for the unique bank account class and `self` refers to that unique bank account object of the class, it almost acts like a global variable in the class. Note, that all classes should have this type of function or method def `__init__(self, variable_names)`.
 
-So you can see that now we are giving unique values to the bank accounts we created and a record is recorded for each on separately as `objects`.
+So you can see that now we are giving unique values to the bank accounts we created and a record is recorded for each one separately as `objects`.
+
+Now let us create a function or more correctly a method to perform a deposit, withdraw and get balance. That is done in the following way:
+
+```python
+class BankAccount():
+    print("this is a BankAccount class")
+    def __init__(self, initial_amount):
+        self.balance = initial_amount
+
+    def deposit(self,amount):
+        self.balance += amount
+
+    def withdraw(self,amount):
+        if self.balance >= amount:
+            self.balance -= amount
+        else:
+            print('Insufficient balance')
+
+    def get_balance(self):
+        return self.balance
+
+mybankAccount = BankAccount(10000)
+yourbankAccount = BankAccount(50000)
+
+print(f"mybankAccount balance = {mybankAccount.balance}")
+print(f"yourbankAccount balance = {yourbankAccount.balance}")
+
+print('Your balance for mybankAccount is: ', mybankAccount.get_balance())
+print('Your balance for yourbankAccount is: ', yourbankAccount.get_balance())
+
+print('Deposit 1500 to mybankAccount')
+mybankAccount.deposit(1500)
+print('Withdraw 3950 from yourbankAccount')
+yourbankAccount.withdraw(3950)
+
+print('Your balance for mybankAccount is: ', mybankAccount.get_balance())
+print('Your balance for yourbankAccount is: ', yourbankAccount.get_balance())
+```
+
+Output:
+
+```
+this is a BankAccount class
+mybankAccount balance = 10000
+yourbankAccount balance = 50000
+Your balance for mybankAccount is:  10000
+Your balance for yourbankAccount is:  50000
+Deposit 1500 to mybankAccount
+Withdraw 3950 from yourbankAccount
+Your balance for mybankAccount is:  11500
+Your balance for yourbankAccount is:  46050
+```
+
+So we have clearly shown the most functions of two separate bank accounts. That of getting the balance, depositing, and withdrawing. Note, for new function or method we defined it as `def nameOfMethod(self,InputVariable)` where `self` must always be present as it represents that unique object which is an instance of the class. Also notice that we used `self.balance` throughout the different methods to alter its value.
+
+We can add more features or attributes a bank account like the account holders name and account number like this:
+
+```python
+class BankAccount:
+    def __init__(self, name, account_number, initial_amount):
+        self.name = name
+        self.no = account_number
+        self.balance = initial_amount
+```
+
+Or whichever other features you want.

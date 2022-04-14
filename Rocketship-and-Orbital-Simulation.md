@@ -131,4 +131,133 @@ The first shuttle is 79.404030 units away from shuttle 1.
 The first shuttle is 97.862148 units away from shuttle 2.
 ```
 
+# Orbital Simulation
+
+Similar to the rocket simulation whereas we plot the static image and an animation
+
+```python
+import math
+from random import *
+import matplotlib.pyplot as plt
+#https://stackoverflow.com/questions/9401658/how-to-animate-a-scatter-plot
+#https://brushingupscience.com/2016/06/21/matplotlib-animations-the-easy-way/
+import matplotlib.animation as animation
+import numpy as np
+
+class Planet():
+    # Rocket simulates a rocket ship for a game,
+    #  or a physics simulation.
+    
+    def __init__(self, x=1, y=0,vx=0,vy=0,ax=0,ay=0):
+        # Each rocket has an (x,y) position.
+        self.x = x
+        self.y = y
+        self.vx = vx
+        self.vy = vy
+        self.GM = 1 #6.67E-11
+        self.dt = 0.1
+
+
+    def message(self):
+        print(f"planet moving x = {self.x} y = {self.y}")
+        # return 50
+
+
+    def move_up(self):
+        # Increment the y-position of the rocket.
+        self.y += 1
+
+        def sendmessage(self):
+            print("data")
+
+        sendmessage(self)
+
+
+
+    def move_planet(self, x_increment=0, y_increment=1):
+
+        r = math.sqrt(self.x**2 + self.y**2)
+        a = self.GM/r**2
+        ax = -1*a*self.x/r
+        ay = -1*a*self.y/r
+        # self.x += x_increment
+        # self.y += y_increment
+        # print(f"vx = {self.vx} vy = {self.vy} x = {self.x} y = {self.y} r = {r} a = {a} ax = {ax} ay = {ay}")
+        self.vx = self.vx + ax*self.dt
+        self.vy = self.vy + ay*self.dt
+
+        self.x = self.x + self.vx*self.dt
+        self.y = self.y + self.vy*self.dt
+        # print(f"vx = {self.vx} vy = {self.vy} x = {self.x} y = {self.y} r = {r} a = {a} ax = {ax} ay = {ay}")
+
+        # plt.scatter(self.x,self.y,color='red')
+        # self.message()
+        # val = self.message()
+        # print(f"new val = {val}")
+
+
+    def get_distance(self, other_rocket):
+        # Calculates the distance from this rocket to another rocket,
+        #  and returns that value.
+        distance = math.sqrt((self.x-other_rocket.x)**2+(self.y-other_rocket.y)**2)
+        return distance
+
+
+# Make a series of rockets at different starting places.
+planets = []
+planets.append(Planet(0,0,0,0)) # sun
+planets.append(Planet(1,0,0,1.2)) # mercury
+planets.append(Planet(-1,0.5,0,1.2)) #venus
+
+# Show where each rocket is.
+for index, planet in enumerate(planets):
+    print("Original Position of Rocket %d is at (%d, %d)." % (index, planet.x, planet.y))
+
+# Move each rocket a different amount.
+# planets[0].move_rocket()
+
+planets[0].move_up()
+
+fig, ax = plt.subplots()
+fig2, ax2 = plt.subplots()
+
+ax.scatter(planets[0].x,planets[0].y,color='orange',s=1000)
+
+ax2.scatter(planets[0].x,planets[0].y,color='orange',s=1000)
+
+
+planets_x = []
+planets_y = []
+
+dt = 300
+
+for i in range(dt):
+    planets[1].move_planet()
+    planets[2].move_planet()
+    # for animation
+    planets_x.append(planets[1].x)
+    planets_y.append(planets[1].y)
+    # ax.scatter(planets[1].x,planets[1].y,color='red')
+    # ax.scatter(planets[2].x,planets[2].y,color='brown')
+    ax2.scatter(planets[1].x,planets[1].y,color='red')
+    ax2.scatter(planets[2].x,planets[2].y,color='brown')
+
+# for animation
+s = ax.scatter(planets_x,planets_y,color='red')
+
+def update(i):
+    s.set_offsets(np.column_stack([planets_x[i], planets_y[i]]))
+    # s.set_offsets(np.column_stack([data[i][0], data[i][1]]))
+
+ani = animation.FuncAnimation(fig, update, frames=dt, interval=10)
+# plt.grid()
+plt.show()
+
+
+```
+
+![image](https://user-images.githubusercontent.com/29664888/163469743-1240fe9e-6340-4057-bfa1-2509bdb418c6.png)
+
+
 Reference: http://introtopython.org/classes.html
+

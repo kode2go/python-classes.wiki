@@ -133,7 +133,29 @@ The first shuttle is 97.862148 units away from shuttle 2.
 
 # Orbital Simulation
 
-Similar to the rocket simulation whereas we plot the static image and an animation
+Similar to the rocket simulation whereas we plot the static image and an animation. A few new features:
+
+1. We call a method from another method with:
+
+```python
+self.message()
+```
+
+2. Call a method within a method:
+
+```python
+    def move_up(self):
+        # Increment the y-position of the rocket.
+        self.y += 1
+
+        def sendmessage(self):
+            print("data")
+
+        sendmessage(self)
+```
+
+3. Note you only need to `self` an attribute if its going to be changing. You can have global fixed variables that you can define at the top
+of your class.
 
 ```python
 import math
@@ -191,7 +213,7 @@ class Planet():
         # print(f"vx = {self.vx} vy = {self.vy} x = {self.x} y = {self.y} r = {r} a = {a} ax = {ax} ay = {ay}")
 
         # plt.scatter(self.x,self.y,color='red')
-        # self.message()
+        self.message()
         # val = self.message()
         # print(f"new val = {val}")
 

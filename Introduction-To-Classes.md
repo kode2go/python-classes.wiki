@@ -3,7 +3,7 @@ Welcome to the python-classes wiki!
 So this is a continuation of the main python course found [here](https://github.com/kode2go/python/wiki) and should only be done
 if you have completed that introductory course.
 
-We will be covering classes through a few examples namely a bank account, rocket ship simulation (link), and blockchains (link).
+We will be covering classes through a few examples namely a bank account, coordinates, rocket ship simulation (link), and blockchains (link).
 We will do it using a class and then not using a class, to see the pro's and con's of classes.
 
 Let us get started!
@@ -23,7 +23,7 @@ Now what are classes? Well they can be quite overwhelming if you are new to prog
 
 So in a nutshell they are a more advanced version of a function that we learnt about before. Classes are much more dynamic and they are able to store information very efficiently.
 
-# The Bank Account
+# The Bank Account Example
 
 Let us first look at a real world example of a bank account. A bank account is a unique record of information regarding funds and transactions.
 Typical transactions would be to deposit and withdraw funds and also to get the balance of the account.
@@ -170,3 +170,77 @@ class BankAccount:
 ```
 
 Or whichever other features you want.
+
+Now how would you do this with out classes, well it would be more complex. You would have to create functions for each new account and then you 
+would need to save all this changing information somewhere, either in data structure or even in a file which you would need to read and write from all the time. While classes does this all for you as built-in features.
+
+# Coordinates Example
+
+You may need to work with coordinates at some points that are constantly changing and you would like to perform some calculations on the point too.
+So then a class for a point coordinate would work well. Have a look at the example below:
+
+```python
+import math
+
+class Point:
+
+    def __init__(self, x=0, y=0):
+        self.x = x
+        self.y = y
+
+    def distance(self, otherpoint):
+        xd = self.x - otherpoint.x;
+        yd = self.y - otherpoint.y;
+        return math.sqrt(xd**2 + yd**2)
+
+    def equals(self, otherpoint):
+        if self.x == otherpoint.x and self.y == otherpoint.y:
+            return True
+        else:
+            return False
+
+    def __str__(self):
+        return '('+ str(self.x) +', ' + str(self.y) + ')'
+
+
+# Creating Point objects
+p1 = Point(4,6)
+p2 = Point(6,8)
+
+print('Point 1:', p1)
+print('Point 2:', p2)
+
+if p1.equals(p2):
+    print('Points are equals')
+else:
+    print('Point are not equals')
+
+d = p1.distance(p2)
+print('Distance between points are',d)
+```
+
+Output
+```
+Point 1: (4, 6)
+Point 2: (6, 8)
+Point are not equals
+Distance between points are 2.8284271247461903
+```
+
+Just like we did in the BankAccount class we initialized the class variables or attributes with `def __init__(self, x=0, y=0)`. The one new
+feature here is that we are assigning default values for x and y with `x=0,y=0` if there are no input values received when a new point is created.
+
+With the `distance` method we are create two local variables `xd` and `yd` to calculate the distance between two points. Note that like with the
+properties of functions that variables defined inside a function are local and only known inside the function, whereas `self.x` and `self.y` is known
+and can be used throughout the class or called outside it if instance of the class was created as an object.
+
+Lastly, a common feature of class is to create this method: `def __str__(self)`. This just returns certain information about the class as shown with
+
+```
+print('Point 1:', p1)
+print('Point 2:', p2)
+```
+
+Great, so a lot was covered but hopefully these examples helped explain these concepts. Let us do some more complex examples.
+
+Reference: https://www.pyforschool.com/tutorial/class-example.html

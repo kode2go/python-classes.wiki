@@ -1,7 +1,5 @@
 # Blockchain
 
-NOTE ABOUT USING MORPH FOR BANKING QUESTION
-
 Here we are creating a blockchain. We first create two classes. The called `Block` while the other is called `Blockchain`, the later calls `Block`.
 Notice how in `Block` there are attributes that are defined and then only later they applied to the instance with `self`. We are also creating a 
 history of blocks, hence we have a list called `mining_iterator`.
